@@ -1,0 +1,376 @@
+<Window x:Class="NewPrintAssistant.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="新打印助手" Width="648" Height="592" MinWidth="620" MinHeight="420"
+        Icon="pack://application:,,,/Assets/print-assistant-icon.ico"
+        WindowStartupLocation="CenterScreen" Background="#F2F3F5"
+        WindowStyle="None" ResizeMode="CanResize"
+        FontFamily="Microsoft YaHei UI" FontSize="14"
+        Closing="Window_Closing" StateChanged="Window_StateChanged">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinWidth" Value="72" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Background" Value="#165DFF" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#165DFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.9" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.78" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.45" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#1D2129" />
+            <Setter Property="BorderBrush" Value="#C9CDD4" />
+        </Style>
+        <Style x:Key="SecondaryToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinWidth" Value="72" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#1D2129" />
+            <Setter Property="BorderBrush" Value="#C9CDD4" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#F2F3F5" /></Trigger>
+                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Surface" Property="Background" Value="#F2F3F5" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TextButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#165DFF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#F2F3F5" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.7" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NavButtonStyle" TargetType="Button" BasedOn="{StaticResource TextButtonStyle}">
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Foreground" Value="#4E5969" />
+        </Style>
+        <Style x:Key="CategoryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinWidth" Value="80" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#4E5969" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0,0,0,2" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CaptionButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#1D2129" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E5E6EB" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#C9CDD4" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CloseCaptionButtonStyle" TargetType="Button" BasedOn="{StaticResource CaptionButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E81123" /><Setter Property="Foreground" Value="White" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="Height" Value="Auto" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True">
+                            <Track.DecreaseRepeatButton><RepeatButton Opacity="0" IsHitTestVisible="False" /></Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="ThumbSurface" Background="#C9CDD4" CornerRadius="3" Margin="1" />
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ThumbSurface" Property="Background" Value="#86909C" /></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton><RepeatButton Opacity="0" IsHitTestVisible="False" /></Track.IncreaseRepeatButton>
+                        </Track>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto" /><Setter Property="Height" Value="6" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#E5E6EB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="2" />
+        </Style>
+        <Style x:Key="ListItemContainerStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem"><ContentPresenter /></ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="BorderBrush" Value="#C9CDD4" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="ProjectItemControlStyle" TargetType="ContentControl">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Border Background="White" BorderBrush="#E5E6EB" BorderThickness="0,0,0,1" Padding="16,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" Foreground="#1D2129" FontSize="14" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="字段映射" Tag="Map" DataContext="{Binding}" Click="ProjectAction_Click" Style="{StaticResource TextButtonStyle}" Margin="0,0,8,0" />
+                                    <Button Content="打印设计" Tag="Design" DataContext="{Binding}" Click="ProjectAction_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="ProjectItemTemplate">
+            <ContentControl Content="{Binding}" Style="{StaticResource ProjectItemControlStyle}" />
+        </DataTemplate>
+        <DataTemplate x:Key="FieldTemplate">
+            <Border Background="White" BorderBrush="#E5E6EB" BorderThickness="0,0,0,1" Padding="16,10">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" Foreground="#1D2129" FontSize="14" />
+                        <TextBlock Text="{Binding Key}" Foreground="#86909C" FontFamily="Consolas" FontSize="12" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="删除" Tag="{Binding}" Click="RemoveField_Click" Style="{StaticResource TextButtonStyle}" Foreground="#F53F3F" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="36" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#E5E6EB" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid>
+                <StackPanel Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/print-assistant-icon.png" Width="18" Height="18" />
+                    <TextBlock Text="新打印助手" Foreground="#1D2129" FontSize="13" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button x:Name="SettingsIconButton" Content="&#xE713;" ToolTip="设置" Click="SettingsToggle_Click" Style="{StaticResource CaptionButtonStyle}" />
+                    <Button Content="&#xE921;" ToolTip="最小化" Click="WindowMinimize_Click" Style="{StaticResource CaptionButtonStyle}" />
+                    <Button x:Name="MaximizeButton" Content="&#xE922;" ToolTip="最大化" Click="WindowMaximizeRestore_Click" Style="{StaticResource CaptionButtonStyle}" />
+                    <Button Content="&#xE8BB;" ToolTip="关闭" Click="WindowClose_Click" Style="{StaticResource CloseCaptionButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="24,16">
+            <Grid x:Name="StylesPage">
+                <Grid.RowDefinitions><RowDefinition Height="36" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
+                        <Button x:Name="DocumentsCategoryButton" Content="单据类" Tag="单据类" Click="Category_Click" Style="{StaticResource CategoryButtonStyle}" />
+                        <Button x:Name="LabelsCategoryButton" Content="标签类" Tag="标签类" Click="Category_Click" Style="{StaticResource CategoryButtonStyle}" />
+                        <Button x:Name="ReportsCategoryButton" Content="报表类" Tag="报表类" Click="Category_Click" Style="{StaticResource CategoryButtonStyle}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="新增" Click="AddProject_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0" />
+                </Grid>
+                <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,8,0,0">
+                    <Grid>
+                        <ListBox x:Name="ProjectList" BorderThickness="0" Background="Transparent" ItemTemplate="{StaticResource ProjectItemTemplate}" ItemContainerStyle="{StaticResource ListItemContainerStyle}" />
+                        <TextBlock x:Name="EmptyProjectsText" Text="暂无数据" Foreground="#86909C" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="MappingPage" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="48" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="返回" Click="BackFromMapping_Click" Style="{StaticResource TextButtonStyle}" Margin="0,0,12,0" />
+                        <TextBlock x:Name="ProjectTitleText" Text="零售单" Foreground="#1D2129" FontSize="16" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ToggleButton x:Name="PayloadExampleButton" Grid.Column="1" Content="接口数据实例" Click="PayloadExample_Click" Style="{StaticResource SecondaryToggleButtonStyle}" IsChecked="False" />
+                </Grid>
+                <Grid Grid.Row="1" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="48" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <Grid Margin="16,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="表头字段" Foreground="#1D2129" FontSize="14" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="添加字段" Tag="Header" Click="AddField_Click" Style="{StaticResource TextButtonStyle}" />
+                            </Grid>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <ItemsControl x:Name="HeaderFieldsList" ItemTemplate="{StaticResource FieldTemplate}" />
+                                    <TextBlock x:Name="HeaderEmptyText" Text="暂无数据" Foreground="#86909C" FontSize="14" HorizontalAlignment="Center" Margin="0,24,0,0" Visibility="Collapsed" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="48" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <Grid Margin="16,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="表体字段" Foreground="#1D2129" FontSize="14" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="添加字段" Tag="Detail" Click="AddField_Click" Style="{StaticResource TextButtonStyle}" />
+                            </Grid>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <ItemsControl x:Name="DetailFieldsList" ItemTemplate="{StaticResource FieldTemplate}" />
+                                    <TextBlock x:Name="DetailEmptyText" Text="暂无数据" Foreground="#86909C" FontSize="14" HorizontalAlignment="Center" Margin="0,24,0,0" Visibility="Collapsed" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+                <Popup x:Name="PayloadPopup" IsOpen="{Binding IsChecked, ElementName=PayloadExampleButton, Mode=TwoWay}" PlacementTarget="{Binding ElementName=PayloadExampleButton}" Placement="Left" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                    <Border Style="{StaticResource CardStyle}" Width="440" Height="350" Padding="0">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="40" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <Grid Margin="12,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="JSON" Foreground="#4E5969" FontSize="12" VerticalAlignment="Center" />
+                                <Button x:Name="PayloadCopyButton" Grid.Column="1" Content="复制" Click="CopyPayload_Click" Style="{StaticResource TextButtonStyle}" />
+                            </Grid>
+                            <TextBox x:Name="PayloadExampleBox" Grid.Row="1" IsReadOnly="True" AcceptsReturn="True" AcceptsTab="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" Foreground="#E6EDF3" CaretBrush="White" Padding="12" BorderThickness="0" Background="#1D2129" />
+                        </Grid>
+                    </Border>
+                </Popup>
+            </Grid>
+
+            <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                    <Border Style="{StaticResource CardStyle}" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="接口地址" Foreground="#1D2129" FontSize="14" Margin="0,0,0,16" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="220" /><ColumnDefinition Width="28" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="地址" VerticalAlignment="Center" Foreground="#4E5969" Margin="0,0,12,0" />
+                                <TextBox x:Name="AddressBox" Grid.Column="1" Style="{StaticResource InputStyle}" />
+                                <TextBlock Grid.Column="2" Text=":" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#4E5969" />
+                                <TextBlock Grid.Column="3" Text="端口" VerticalAlignment="Center" Foreground="#4E5969" Margin="0,0,12,0" />
+                                <TextBox x:Name="PortBox" Grid.Column="4" Style="{StaticResource InputStyle}" />
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                <Button Content="保存" Click="ApplyEndpoint_Click" Style="{StaticResource PrimaryButtonStyle}" />
+                                <Button x:Name="ServiceToggleButton" Content="关闭服务" Click="ServiceToggle_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardStyle}" Padding="20">
+                        <CheckBox x:Name="StartupCheckBox" Content="登录时启动" Click="StartupCheckBox_Click" Foreground="#1D2129" FontSize="14" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid Visibility="Collapsed">
+            <ComboBox x:Name="StyleCombo" />
+            <Ellipse x:Name="ServiceStatusDot" />
+            <TextBlock x:Name="ServiceStatusText" />
+            <TextBlock x:Name="StatusText" />
+            <TextBlock x:Name="EndpointSummaryText" />
+        </Grid>
+    </Grid>
+</Window>
